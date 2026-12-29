@@ -10,8 +10,8 @@ extern "C" void * lean_cosmo_dlopen(char const * path);
 extern "C" void * lean_cosmo_dlsym(void * handle, char const * name);
 extern "C" char const * lean_cosmo_dlerror();
 
-/* A Cosmopolitan executable is static and cannot bind host shared libraries to itself. These replace the
-   `dlfcn.h` functions for code in namespace `lean`; see `cosmo_dl.cpp`. */
+/* These replace the `dlfcn.h` functions, which Cosmopolitan leaves out, for code in namespace `lean`.
+   See `cosmo_dl.cpp`. */
 namespace lean {
 inline void * dlopen(char const * path, int /* flags */) { return lean_cosmo_dlopen(path); }
 inline void * dlsym(void * handle, char const * name) { return lean_cosmo_dlsym(handle, name); }
