@@ -25,7 +25,7 @@ Author: Leonardo de Moura
 #ifdef __APPLE__
 #include <mach-o/dyld.h>
 #include <mach-o/getsect.h>
-#elif !defined(LEAN_WINDOWS)
+#elif !defined(LEAN_WINDOWS) && !defined(__COSMOPOLITAN__)
 #include <link.h>
 #endif
 
@@ -100,6 +100,10 @@ LEAN_EXPORT std::vector<lib_info> get_loaded_libs() {
         if (!name) continue;
         libs.push_back({reinterpret_cast<size_t>(hdr), name});
     }
+#elif defined(__COSMOPOLITAN__)
+    // Static executable at a fixed address: one library.
+    extern char exe_start[] __asm__("__executable_start");
+    libs.push_back({reinterpret_cast<size_t>(exe_start), ""});
 #else
     // Linux: use dl_iterate_phdr
     dl_iterate_phdr([](struct dl_phdr_info * info, size_t, void * data) -> int {
