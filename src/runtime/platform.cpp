@@ -7,6 +7,9 @@ Author: Leonardo de Moura
 #include "util/macros.h"
 #include "runtime/object.h"
 #include "githash.h"
+#ifdef __COSMOPOLITAN__
+#include <cosmo.h>
+#endif
 
 namespace lean {
 extern "C" LEAN_EXPORT obj_res lean_system_platform_nbits(obj_arg) {
@@ -26,7 +29,9 @@ extern "C" LEAN_EXPORT uint8 lean_system_platform_windows(obj_arg) {
 }
 
 extern "C" LEAN_EXPORT uint8 lean_system_platform_osx(obj_arg) {
-#if defined(__APPLE__)
+#if defined(__COSMOPOLITAN__)
+    return IsXnu();
+#elif defined(__APPLE__)
     return 1;
 #else
     return 0;
@@ -34,7 +39,9 @@ extern "C" LEAN_EXPORT uint8 lean_system_platform_osx(obj_arg) {
 }
 
 extern "C" LEAN_EXPORT uint8 lean_system_platform_linux(obj_arg) {
-#if defined(__linux__) && !defined(LEAN_EMSCRIPTEN)
+#if defined(__COSMOPOLITAN__)
+    return IsLinux();
+#elif defined(__linux__) && !defined(LEAN_EMSCRIPTEN)
     return 1;
 #else
     return 0;

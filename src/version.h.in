@@ -9,6 +9,15 @@
 
 #define LEAN_VERSION_STRING "@LEAN_VERSION_STRING@"
 
+#if defined(__COSMOPOLITAN__) || defined(LEAN_COSMO_PLUGIN)
+// One executable runs on several platforms. Its plugins are compiled by the host's compiler.
+#ifdef __cplusplus
+extern "C"
+#endif
+char const * lean_cosmo_platform_target(void);
+#define LEAN_PLATFORM_TARGET lean_cosmo_platform_target()
+#else
 #define LEAN_PLATFORM_TARGET "@LEAN_PLATFORM_TARGET@"
+#endif
 
 #define LEAN_MANUAL_ROOT "@LEAN_MANUAL_ROOT@"
