@@ -13,6 +13,8 @@ Author: Leonardo de Moura, Mac Malone
 
 #ifdef LEAN_WINDOWS
 #include <windows.h>
+#elif defined(__COSMOPOLITAN__)
+#include "library/cosmo_dl.h"
 #else
 #include <dlfcn.h>
 #endif

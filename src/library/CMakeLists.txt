@@ -5,6 +5,7 @@ add_library(
   constants.cpp
   module.cpp
   dynlib.cpp
+  cosmo_dl.cpp
   util.cpp
   print.cpp
   init_module.cpp

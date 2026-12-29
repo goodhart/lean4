@@ -34,6 +34,8 @@ functions, which have a (relatively) homogeneous ABI that we can use without run
 #ifdef LEAN_WINDOWS
 #include <windows.h>
 #include <psapi.h>
+#elif defined(__COSMOPOLITAN__)
+#include "library/cosmo_dl.h"
 #else
 #include <dlfcn.h>
 #endif
