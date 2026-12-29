@@ -119,7 +119,9 @@ extern "C" LEAN_EXPORT lean_obj_res lean_uv_signal_mk(uint32_t signum_obj, uint8
         case 25: signum = SIGXFSZ; break;
         case 26: signum = SIGVTALRM; break;
         case 27: signum = SIGPROF; break;
+#ifdef SIGIO // Cosmopolitan omits it: its number differs between hosts
         case 29: signum = SIGIO; break;
+#endif
         case 31: signum = SIGSYS; break;
 #endif
         default: signum = 0; break;
